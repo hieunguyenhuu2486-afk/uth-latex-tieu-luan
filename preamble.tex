@@ -1,0 +1,146 @@
+% ==============================================================
+%  PREAMBLE.TEX - Quy định hình thức (cái khuôn).
+%  Bình thường KHÔNG cần sửa file này.
+%  Phát triển từ github.com/vanphat111/uth_latex_template_vi (MIT).
+% ==============================================================
+
+% ---------- Thông tin bìa và công tắc ----------
+\input{thongtin}
+
+% ---------- Phông chữ (cần XeLaTeX) ----------
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% Khoảng cách sau dấu chấm bằng khoảng cách giữa các từ
+\frenchspacing
+
+% Tiếng Việt: không ngắt chữ giữa dòng
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+% ---------- Khổ giấy và lề ----------
+\usepackage[a4paper,left=30mm,right=20mm,top=20mm,bottom=20mm,footskip=10mm]{geometry}
+
+% ---------- Cỡ chữ 13, giãn dòng tương đương 1.15 của Word ----------
+% bp là đơn vị "pt" mà Word dùng
+\makeatletter
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{13bp}{17.2bp}%
+  \abovedisplayskip 12bp \belowdisplayskip 12bp
+  \let\@listi\@listI}
+\makeatother
+\normalsize
+\newcommand{\coChu}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+
+% ---------- Đoạn văn: thụt 1.27 cm, cách đoạn 6pt ----------
+\usepackage{indentfirst}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{6bp}
+
+\usepackage{enumitem}
+\setlist{leftmargin=1.9cm,topsep=0pt,itemsep=0pt,parsep=6bp}
+
+% ---------- Hình, bảng ----------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% ---------- Tên các danh mục ----------
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{}
+\renewcommand{\listtablename}{}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+% ---------- Mục lục và phụ lục ----------
+\usepackage[titles]{tocloft}
+\setcounter{tocdepth}{1}    % mục lục lấy cấp 1 và cấp 2
+\setcounter{secnumdepth}{2} % đánh số cấp 2 và cấp 3
+
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{6bp}
+\setlength{\cftsecindent}{0.6cm}
+\setlength{\cftsecnumwidth}{0.8cm}
+\renewcommand{\cftsecaftersnum}{.}
+\setlength{\cftbeforesecskip}{3bp}
+
+\renewcommand{\cftfigpresnum}{Hình~}
+\renewcommand{\cftfigaftersnum}{.}
+\setlength{\cftfigindent}{0pt}
+\setlength{\cftfignumwidth}{2cm}
+\setlength{\cftbeforefigskip}{3bp}
+\renewcommand{\cfttabpresnum}{Bảng~}
+\renewcommand{\cfttabaftersnum}{.}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cfttabnumwidth}{2cm}
+\setlength{\cftbeforetabskip}{3bp}
+
+% ---------- Tiêu đề ----------
+\usepackage{titlesec}
+
+% Cấp 1: 14 đậm, canh trái, sang trang mới, không đánh số
+\titleformat{\chapter}[block]
+  {\normalfont\coChu{14}{18.5}\bfseries\raggedright}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{12bp}
+
+% Cấp 2: 14 đậm, đánh số 1, 2
+\renewcommand{\thesection}{\arabic{section}}
+\titleformat{\section}
+  {\normalfont\coChu{14}{18.5}\bfseries\raggedright}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12bp}{0pt}
+
+% Cấp 3: 13 nghiêng, đánh số 1.1, 1.2
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\titleformat{\subsection}
+  {\normalfont\normalsize\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{12bp}{0pt}
+
+% Không dùng cấp 4 (\subsubsection)
+
+% ---------- Số hình, số bảng chạy liên tục ----------
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+
+% ---------- Tên hình (dưới), tên bảng (trên) ----------
+\usepackage{caption}
+\captionsetup{font=it,labelfont=it,labelsep=period,justification=centering,
+  singlelinecheck=false,skip=6bp}
+\captionsetup[table]{position=top}
+
+% Ghi nguồn dưới hình hoặc bảng: \source{...}
+\newcommand{\source}[1]{%
+  \par\vspace{2bp}%
+  {\raggedleft\coChu{12}{15}\itshape Nguồn: #1\par}}
+
+% ---------- Số trang: giữa chân trang ----------
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+
+% ---------- Trích dẫn kiểu IEEE: [1], [3] và [2]–[5] ----------
+\usepackage{cite}
+\renewcommand{\citepunct}{], [}
+\renewcommand{\citedash}{]--[}
+
+% ---------- Link ----------
+\usepackage{url}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+% ---------- Tiêu đề lớn có đưa vào mục lục ----------
+\newcommand{\tieudelon}[1]{%
+  \chapter*{#1}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}}

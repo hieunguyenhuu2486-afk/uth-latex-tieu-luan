@@ -1,0 +1,31 @@
+% ==============================================================
+%  THONGTIN.TEX - Chỗ DUY NHẤT cần sửa cho trang bìa.
+%  Chỉ sửa chữ nằm trong cặp ngoặc { } cuối mỗi dòng.
+% ==============================================================
+
+% ---------- Trang bìa ----------
+\newcommand{\TenTruong}{TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH}
+\newcommand{\TenVien}{TÊN VIỆN HOẶC KHOA}
+\newcommand{\LoaiBaoCao}{BÁO CÁO KẾT THÚC HỌC PHẦN}
+\newcommand{\TenMon}{Tên môn học}
+\newcommand{\ChuDe}{Tên chủ đề của báo cáo.}
+\newcommand{\GiangVien}{ThS. Nguyễn Văn A}
+\newcommand{\MaHocPhan}{000000000000}
+
+% Chế độ nhóm dùng:
+\newcommand{\TenNhom}{0}
+
+% Chế độ cá nhân dùng:
+\newcommand{\HoTenSV}{Họ và tên sinh viên}
+\newcommand{\MaSV}{000000000000}
+
+% Ngày trên bìa.
+% Mặc định: tự lấy ngày bấm Recompile.
+% Khi nộp: thay bằng chữ cố định, ví dụ {TP. HCM, ngày 1 tháng 12 năm 2026}
+\newcommand{\NgayBia}{TP. HCM, ngày \the\day{} tháng \the\month{} năm \the\year}
+
+% ---------- Công tắc: ...true = BẬT, ...false = TẮT ----------
+\newif\ifchedonhom  \chedonhomtrue    % true: nhóm; false: cá nhân
+\newif\ifloicamon   \loicamontrue     % lời cảm ơn (chung trang với lời cam đoan)
+\newif\iftuvietat   \tuvietatfalse    % danh mục từ viết tắt
+\newif\iflinknguon  \linknguonfalse   % trang link nguồn

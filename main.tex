@@ -1,0 +1,58 @@
+% !TEX program = xelatex
+% ==============================================================
+%  MAIN.TEX - Khung ghép toàn bộ báo cáo. Biên dịch bằng XeLaTeX.
+%  Không viết nội dung bài vào file này.
+% ==============================================================
+\documentclass[13pt,a4paper,oneside]{extreport}
+
+\input{preamble}
+
+\begin{document}
+
+% 1. Trang bìa (không hiện số trang)
+\input{frontmatter/titlepage}
+
+% 2. Bảng phân công (chỉ có ở chế độ nhóm)
+\ifchedonhom
+  \input{frontmatter/phancong}
+\fi
+
+% 3. Mục lục
+\clearpage
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+% 4. Phụ lục: danh mục hình và bảng
+\input{frontmatter/phuluc}
+
+% 5. Danh mục từ viết tắt (tùy chọn)
+\iftuvietat
+  \input{frontmatter/tuvietat}
+\fi
+
+% 6. Lời cam đoan và lời cảm ơn (chung một trang)
+\input{frontmatter/camdoan_camon}
+
+% 7. Nội dung: thêm hoặc bớt file chương ở đây
+\tieudelon{NỘI DUNG}
+\input{chapters/01_mo-ta}
+\input{chapters/02_phan-tich}
+
+% 8. Kết luận
+\input{chapters/ketluan}
+
+% 9. Khai báo sử dụng AI
+\input{chapters/khaibao_ai}
+
+% 10. Tài liệu tham khảo (chỉ hiện nguồn được \cite)
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+% 11. Link nguồn (tùy chọn)
+\iflinknguon
+  \input{backmatter/linknguon}
+\fi
+
+\end{document}

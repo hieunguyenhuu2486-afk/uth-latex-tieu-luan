@@ -1,0 +1,37 @@
+% Trang bìa. Sửa thông tin ở thongtin.tex, không gõ trực tiếp vào đây.
+\begin{titlepage}
+  % Tắt thụt đầu dòng TRƯỚC mọi thứ, để dòng đầu không bị đẩy lệch
+  \setlength{\parindent}{0pt}%
+  \noindent
+  % Viền đơn quanh trang
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=2.25bp]
+      ($(current page.north west)+(24bp,-24bp)$)
+      rectangle
+      ($(current page.south east)+(-24bp,24bp)$);
+  \end{tikzpicture}%
+  \centering
+  % Tên trường luôn nằm trên một dòng: dài quá thì tự thu nhỏ cho vừa
+  {\coChu{15}{20}\bfseries
+    \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\TenTruong}\par}
+  {\coChu{14}{19}\bfseries \TenVien\par}
+  \vspace{1cm}
+  \includegraphics[width=10.7cm]{uth_logo.png}\par
+  \vspace{1cm}
+  {\coChu{24}{30}\bfseries \LoaiBaoCao\par}
+  {\coChu{20}{26}\bfseries \MakeUppercase{Môn: \TenMon}\par}
+  {\coChu{18}{24}\bfseries\itshape Chủ đề: \ChuDe\par}
+  \vspace{1.2cm}
+  {\raggedright\leftskip=1cm
+    \coChu{18}{24}%
+    Giảng viên: \GiangVien\par
+    \ifchedonhom
+      Nhóm: \TenNhom\par
+    \else
+      Sinh viên: \HoTenSV\par
+      MSSV: \MaSV\par
+    \fi
+    Mã học phần: \MaHocPhan\par}
+  \vfill
+  {\coChu{13}{17}\bfseries \NgayBia\par}
+\end{titlepage}
